@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Singular Design System — Component Gallery</title>
+  <link rel="stylesheet" href="singular.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <style>
+    body { margin: 0; background: var(--sg-bg-primary); color: var(--sg-text-primary); font-family: var(--sg-font-sans); }
+    .demo { max-width: 1200px; margin: 0 auto; padding: var(--sg-space-6); }
+    .demo h1 { font-size: var(--sg-heading-md); line-height: var(--sg-heading-md-lh); font-weight: var(--sg-fw-bold); margin: 0 0 var(--sg-space-2); }
+    .demo h2 { font-size: var(--sg-heading-xs); line-height: var(--sg-heading-xs-lh); font-weight: var(--sg-fw-semibold); margin: var(--sg-space-10) 0 var(--sg-space-4); padding-bottom: var(--sg-space-3); border-bottom: 1px solid var(--sg-border-secondary); }
+    .demo h3 { font-size: var(--sg-text-lg); font-weight: var(--sg-fw-semibold); margin: var(--sg-space-6) 0 var(--sg-space-3); color: var(--sg-text-secondary); }
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-3); margin-bottom: var(--sg-space-4); }
+    .demo-col { display: flex; flex-direction: column; gap: var(--sg-space-3); margin-bottom: var(--sg-space-4); }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--sg-space-4); margin-bottom: var(--sg-space-4); }
+    .demo-box { background: var(--sg-bg-secondary); border-radius: var(--sg-radius-lg); padding: var(--sg-space-4); }
+    .demo-label { font-size: var(--sg-text-xs); font-weight: var(--sg-fw-semibold); color: var(--sg-text-quaternary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--sg-space-2); }
+    .demo-toolbar { display: flex; align-items: center; gap: var(--sg-space-3); padding: var(--sg-space-4) 0; position: sticky; top: 0; background: var(--sg-bg-primary); z-index: 10; border-bottom: 1px solid var(--sg-border-secondary); margin-bottom: var(--sg-space-4); }
+    .demo-sidebar-layout { display: flex; gap: var(--sg-space-6); }
+    .demo-sidebar-left { width: 312px; flex-shrink: 0; height: 500px; }
+    .demo-sidebar-right { flex: 1; min-width: 0; }
+  </style>
+</head>
+<body class="sg-base">
+
+<!-- Inline SVG icon sprite (works with file:// and http://) -->
+<div id="sg-icon-sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="sg-icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="sg-icon-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></symbol>
+  <symbol id="sg-icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="sg-icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="sg-icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="sg-icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="sg-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="sg-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="sg-icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+  <symbol id="sg-icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="sg-icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="sg-icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></symbol>
+  <symbol id="sg-icon-notification" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></symbol>
+  <symbol id="sg-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="sg-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="sg-icon-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="sg-icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></symbol>
+  <symbol id="sg-icon-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+  <symbol id="sg-icon-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="sg-icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="sg-icon-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="sg-icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="sg-icon-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="sg-icon-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol>
+  <symbol id="sg-icon-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="sg-icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="sg-icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></symbol>
+  <symbol id="sg-icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="sg-icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></symbol>
+  <symbol id="sg-icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="sg-icon-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+  <symbol id="sg-icon-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></symbol>
+  <symbol id="sg-icon-sort-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+  <symbol id="sg-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="sg-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+  <symbol id="sg-icon-cloud-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></symbol>
+  <symbol id="sg-icon-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="sg-icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></symbol>
+  <symbol id="sg-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="sg-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></symbol>
+  <symbol id="sg-icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></symbol>
+  <symbol id="sg-icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="sg-icon-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></symbol>
+  <symbol id="sg-icon-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></symbol>
+</svg>
+</div>
+
+<div class="demo">
+
+  <!-- TOOLBAR -->
+  <div class="demo-toolbar">
+    <h1 style="flex:1; margin:0; font-size:var(--sg-text-xl);">Singular Design System</h1>
+    <button class="sg-button sg-button--sm sg-button--outline" onclick="document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'">Toggle RTL</button>
+    <button class="sg-button sg-button--sm sg-button--outline" onclick="Singular.theme.toggle()">Toggle Dark</button>
+  </div>
+
+  <!-- ====== BUTTONS ====== -->
+  <h2>Buttons</h2>
+  <h3>Variants</h3>
+  <div class="demo-row">
+    <button class="sg-button sg-button--primary sg-button--md">Primary</button>
+    <button class="sg-button sg-button--secondary sg-button--md">Secondary</button>
+    <button class="sg-button sg-button--tertiary sg-button--md">Tertiary</button>
+    <button class="sg-button sg-button--outline sg-button--md">Outline</button>
+    <button class="sg-button sg-button--primary sg-button--md" disabled>Disabled</button>
+  </div>
+  <h3>Sizes</h3>
+  <div class="demo-row">
+    <button class="sg-button sg-button--primary sg-button--sm">Small</button>
+    <button class="sg-button sg-button--primary sg-button--md">Medium</button>
+    <button class="sg-button sg-button--primary sg-button--lg">Large</button>
+    <button class="sg-button sg-button--primary sg-button--xl">XLarge</button>
+  </div>
+  <h3>Danger</h3>
+  <div class="demo-row">
+    <button class="sg-button sg-button--danger sg-button--primary sg-button--md">Danger Primary</button>
+    <button class="sg-button sg-button--danger sg-button--secondary sg-button--md">Danger Secondary</button>
+    <button class="sg-button sg-button--danger sg-button--tertiary sg-button--md">Danger Tertiary</button>
+    <button class="sg-button sg-button--danger sg-button--outline sg-button--md">Danger Outline</button>
+  </div>
+  <h3>With Icon</h3>
+  <div class="demo-row">
+    <button class="sg-button sg-button--primary sg-button--md"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-plus"/></svg> Add Item</button>
+    <button class="sg-button sg-button--outline sg-button--md">Download <svg class="sg-icon sg-icon--20"><use href="#sg-icon-download"/></svg></button>
+  </div>
+
+  <!-- ====== ICON BUTTONS ====== -->
+  <h2>Icon Buttons</h2>
+  <div class="demo-row">
+    <button class="sg-icon-button sg-icon-button--primary sg-icon-button--sm"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-plus"/></svg></button>
+    <button class="sg-icon-button sg-icon-button--primary sg-icon-button--md"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-plus"/></svg></button>
+    <button class="sg-icon-button sg-icon-button--secondary sg-icon-button--md"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-edit"/></svg></button>
+    <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--md"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-settings"/></svg></button>
+    <button class="sg-icon-button sg-icon-button--outline sg-icon-button--md"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-search"/></svg></button>
+    <button class="sg-icon-button sg-icon-button--primary sg-icon-button--lg"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-trash"/></svg></button>
+  </div>
+
+  <!-- ====== HYPERLINKS ====== -->
+  <h2>Hyperlinks</h2>
+  <div class="demo-row">
+    <a class="sg-hyperlink sg-hyperlink--sm" href="#">Small Link</a>
+    <a class="sg-hyperlink sg-hyperlink--md" href="#">Medium Link <svg class="sg-icon sg-icon--16"><use href="#sg-icon-external-link"/></svg></a>
+    <a class="sg-hyperlink sg-hyperlink--lg sg-hyperlink--underline-always" href="#">Large Underlined</a>
+  </div>
+
+  <!-- ====== BUTTON GROUP ====== -->
+  <h2>Button Group</h2>
+  <div class="demo-row">
+    <div class="sg-button-group sg-button-group--gap-sm">
+      <button class="sg-button sg-button--primary sg-button--md">Save</button>
+      <button class="sg-button sg-button--outline sg-button--md">Cancel</button>
+    </div>
+  </div>
+  <div class="demo-row">
+    <div class="sg-button-group sg-button-group--attached">
+      <button class="sg-button sg-button--outline sg-button--md">Left</button>
+      <button class="sg-button sg-button--outline sg-button--md">Center</button>
+      <button class="sg-button sg-button--outline sg-button--md">Right</button>
+    </div>
+  </div>
+
+  <!-- ====== TAGS ====== -->
+  <h2>Tags</h2>
+  <div class="demo-row">
+    <span class="sg-tag sg-tag--default sg-tag--sm">Default</span>
+    <span class="sg-tag sg-tag--gray sg-tag--md">Gray <button class="sg-tag__dismiss"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-close"/></svg></button></span>
+    <span class="sg-tag sg-tag--success sg-tag--md">Success</span>
+    <span class="sg-tag sg-tag--danger sg-tag--md">Danger</span>
+    <span class="sg-tag sg-tag--warning sg-tag--md">Warning</span>
+    <span class="sg-tag sg-tag--info sg-tag--lg">Info Large</span>
+  </div>
+
+  <!-- ====== BADGES ====== -->
+  <h2>Badges</h2>
+  <div class="demo-row">
+    <span class="sg-badge sg-badge--red sg-badge--sm">3</span>
+    <span class="sg-badge sg-badge--green sg-badge--lg">12</span>
+    <span class="sg-badge sg-badge--blue sg-badge--sm sg-badge--single"></span>
+    <span class="sg-badge sg-badge--grey sg-badge--lg">99+</span>
+  </div>
+
+  <!-- ====== AVATARS ====== -->
+  <h2>Avatars</h2>
+  <h3>Sizes</h3>
+  <div class="demo-row">
+    <span class="sg-avatar sg-avatar--xs">A</span>
+    <span class="sg-avatar sg-avatar--sm">B</span>
+    <span class="sg-avatar sg-avatar--md">C</span>
+    <span class="sg-avatar sg-avatar--lg">D</span>
+    <span class="sg-avatar sg-avatar--xl">E</span>
+    <span class="sg-avatar sg-avatar--2xl">F</span>
+  </div>
+  <h3>Avatar Group</h3>
+  <div class="demo-row">
+    <div class="sg-avatar-group">
+      <span class="sg-avatar sg-avatar--md" style="background:var(--sg-primary-200);color:var(--sg-primary-700)">A</span>
+      <span class="sg-avatar sg-avatar--md" style="background:var(--sg-secondary-200);color:var(--sg-secondary-700)">B</span>
+      <span class="sg-avatar sg-avatar--md" style="background:var(--sg-info-200);color:var(--sg-info-700)">C</span>
+      <span class="sg-avatar-group__overflow sg-avatar--md">+5</span>
+    </div>
+  </div>
+
+  <!-- ====== SEPARATOR ====== -->
+  <h2>Separator</h2>
+  <div class="demo-col" style="max-width:400px;">
+    <p style="margin:0;font-size:var(--sg-text-sm);color:var(--sg-text-tertiary)">Content above</p>
+    <hr class="sg-separator sg-separator--horizontal">
+    <p style="margin:0;font-size:var(--sg-text-sm);color:var(--sg-text-tertiary)">Content below</p>
+  </div>
+
+  <!-- ====== ICON CONTAINER ====== -->
+  <h2>Icon Container</h2>
+  <div class="demo-row">
+    <span class="sg-icon-container sg-icon-container--sm sg-icon-container--info"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-info"/></svg></span>
+    <span class="sg-icon-container sg-icon-container--md sg-icon-container--success"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-success"/></svg></span>
+    <span class="sg-icon-container sg-icon-container--lg sg-icon-container--warning"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-warning"/></svg></span>
+    <span class="sg-icon-container sg-icon-container--lg sg-icon-container--danger sg-icon-container--circle"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-danger"/></svg></span>
+    <span class="sg-icon-container sg-icon-container--xl sg-icon-container--gray"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-settings"/></svg></span>
+  </div>
+
+  <!-- ====== IMAGE CONTAINER ====== -->
+  <h2>Image Container</h2>
+  <div class="demo-row" style="align-items:flex-start;">
+    <div class="sg-image-container" style="width:200px;">
+      <div class="sg-image-container__img" style="height:140px;">
+        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&h=280&fit=crop" alt="Abstract art">
+      </div>
+      <span class="sg-image-container__label">Abstract artwork</span>
+    </div>
+    <div class="sg-image-container" style="width:200px;">
+      <div class="sg-image-container__img" style="height:140px;">
+        <img src="https://images.unsplash.com/photo-1557683316-973673baf926?w=400&h=280&fit=crop" alt="Gradient">
+      </div>
+      <span class="sg-image-container__label">Gradient background</span>
+    </div>
+  </div>
+
+  <!-- ====== LOADING SPINNER ====== -->
+  <h2>Loading Spinner</h2>
+  <div class="demo-row">
+    <span class="sg-spinner sg-spinner--sm"></span>
+    <span class="sg-spinner sg-spinner--md"></span>
+    <span class="sg-spinner sg-spinner--lg"></span>
+    <span class="sg-spinner sg-spinner--xl"></span>
+  </div>
+
+  <!-- ====== MESSAGE ====== -->
+  <h2>Message</h2>
+  <div class="demo-grid">
+    <div class="demo-box">
+      <div class="sg-message">
+        <span class="sg-icon-container sg-icon-container--lg sg-icon-container--info sg-icon-container--circle sg-message__artwork"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-search"/></svg></span>
+        <span class="sg-message__title">No results found</span>
+        <span class="sg-message__text">Try adjusting your search or filter to find what you're looking for.</span>
+        <button class="sg-button sg-button--primary sg-button--sm">Clear search</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== DOCK ====== -->
+  <h2>Dock</h2>
+  <div class="demo-box" style="max-width:400px;padding:0;">
+    <div class="sg-dock sg-dock--container">
+      <button class="sg-button sg-button--outline sg-button--md">Cancel</button>
+      <button class="sg-button sg-button--primary sg-button--md">Confirm</button>
+    </div>
+  </div>
+
+  <!-- ====== SECTION HEADER ====== -->
+  <h2>Section Header</h2>
+  <div class="demo-col">
+    <div class="sg-section-header sg-section-header--lg">
+      <div class="sg-section-header__left">
+        <div class="sg-section-header__title">Dashboard Overview</div>
+        <div class="sg-section-header__supporting">Monitor your key metrics and performance indicators</div>
+      </div>
+      <div class="sg-section-header__actions">
+        <button class="sg-button sg-button--outline sg-button--md"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-filter"/></svg> Filter</button>
+        <button class="sg-button sg-button--primary sg-button--md"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-plus"/></svg> Add new</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== ACTION HEADER ====== -->
+  <h2>Action Header</h2>
+  <div class="sg-action-header">
+    <span style="font-size:var(--sg-text-lg);font-weight:var(--sg-fw-semibold);">Edit Profile</span>
+    <div class="sg-action-header__actions">
+      <button class="sg-button sg-button--outline sg-button--md">Discard</button>
+      <button class="sg-button sg-button--primary sg-button--md">Save changes</button>
+    </div>
+  </div>
+
+  <!-- ====== BREADCRUMBS ====== -->
+  <h2>Breadcrumbs</h2>
+  <div class="demo-row">
+    <nav class="sg-breadcrumbs">
+      <a class="sg-breadcrumbs__item" href="#">Home</a>
+      <span class="sg-breadcrumbs__sep"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-chevron-right"/></svg></span>
+      <a class="sg-breadcrumbs__item" href="#">Settings</a>
+      <span class="sg-breadcrumbs__sep"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-chevron-right"/></svg></span>
+      <span class="sg-breadcrumbs__item sg-breadcrumbs__item--active">General</span>
+    </nav>
+  </div>
+
+  <!-- ====== APP BAR ====== -->
+  <h2>App Bar</h2>
+  <div class="demo-box" style="padding:0">
+    <div class="sg-app-bar">
+      <div class="sg-app-bar__leading">
+        <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-arrow-left"/></svg></button>
+      </div>
+      <div class="sg-app-bar__title">Page Title</div>
+      <div class="sg-app-bar__trailing">
+        <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-search"/></svg></button>
+        <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-more"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== TABS ====== -->
+  <h2>Tabs</h2>
+  <div data-sg-tabs="tab1">
+    <div class="sg-tabs__list">
+      <button class="sg-tabs__trigger" data-sg-tab-trigger="tab1">General</button>
+      <button class="sg-tabs__trigger" data-sg-tab-trigger="tab2">Billing</button>
+      <button class="sg-tabs__trigger" data-sg-tab-trigger="tab3">Notifications</button>
+      <button class="sg-tabs__trigger" data-sg-tab-trigger="tab4" disabled>Disabled</button>
+    </div>
+    <div class="sg-tabs__content" data-sg-tab-content="tab1"><p>General settings content goes here.</p></div>
+    <div class="sg-tabs__content" data-sg-tab-content="tab2"><p>Billing and payment details.</p></div>
+    <div class="sg-tabs__content" data-sg-tab-content="tab3"><p>Notification preferences.</p></div>
+    <div class="sg-tabs__content" data-sg-tab-content="tab4"><p>Disabled tab content.</p></div>
+  </div>
+
+  <!-- ====== TAB BAR ====== -->
+  <h2>Tab Bar (Mobile)</h2>
+  <div class="demo-box" style="max-width:400px;padding:0;">
+    <div class="sg-tab-bar" data-sg-tab-bar>
+      <button class="sg-tab-bar__item sg-tab-bar__item--active" data-sg-tab-bar-item><svg class="sg-icon sg-icon--24"><use href="#sg-icon-home"/></svg> Home</button>
+      <button class="sg-tab-bar__item" data-sg-tab-bar-item><svg class="sg-icon sg-icon--24"><use href="#sg-icon-search"/></svg> Search</button>
+      <button class="sg-tab-bar__fab"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-plus"/></svg></button>
+      <button class="sg-tab-bar__item" data-sg-tab-bar-item><svg class="sg-icon sg-icon--24"><use href="#sg-icon-notification"/></svg> Alerts</button>
+      <button class="sg-tab-bar__item" data-sg-tab-bar-item><svg class="sg-icon sg-icon--24"><use href="#sg-icon-user"/></svg> Profile</button>
+    </div>
+  </div>
+
+  <!-- ====== NAVBAR ====== -->
+  <h2>Navbar</h2>
+  <div class="demo-box" style="padding:0;">
+    <nav class="sg-navbar">
+      <div class="sg-navbar__row">
+        <a class="sg-navbar__brand" href="#">Singular</a>
+        <div class="sg-navbar__nav">
+          <a class="sg-navbar__nav-item sg-navbar__nav-item--active" href="#">Dashboard</a>
+          <a class="sg-navbar__nav-item" href="#">Projects</a>
+          <a class="sg-navbar__nav-item" href="#">Reports</a>
+        </div>
+        <div class="sg-navbar__actions">
+          <div class="sg-navbar__search">
+            <svg class="sg-icon sg-icon--16"><use href="#sg-icon-search"/></svg>
+            <input type="text" placeholder="Search...">
+          </div>
+          <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-notification"/></svg></button>
+          <span class="sg-avatar sg-avatar--sm" style="background:var(--sg-primary-200);color:var(--sg-primary-700)">M</span>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ====== SIDE MENU ====== -->
+  <h2>Side Menu</h2>
+  <div class="demo-sidebar-layout">
+    <div class="demo-sidebar-left" style="height:auto;max-height:500px;">
+      <nav class="sg-side-menu sg-side-menu--expanded" data-sg-side-menu style="height:100%">
+        <div class="sg-side-menu__header">
+          <span style="font-weight:var(--sg-fw-bold);font-size:var(--sg-text-lg);">Portal</span>
+          <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm" data-sg-side-menu-toggle><svg class="sg-icon sg-icon--20"><use href="#sg-icon-menu"/></svg></button>
+        </div>
+        <div class="sg-side-menu__content">
+          <button class="sg-side-menu__item sg-side-menu__item--active">
+            <svg class="sg-icon sg-icon--20"><use href="#sg-icon-home"/></svg>
+            <span class="sg-side-menu__item-label">Dashboard</span>
+          </button>
+          <div data-sg-side-menu-expandable>
+            <button class="sg-side-menu__item">
+              <svg class="sg-icon sg-icon--20"><use href="#sg-icon-user"/></svg>
+              <span class="sg-side-menu__item-label">Users</span>
+              <svg class="sg-icon sg-icon--16 sg-side-menu__chevron"><use href="#sg-icon-chevron-down"/></svg>
+            </button>
+            <div class="sg-side-menu__submenu">
+              <a class="sg-side-menu__sub-item" href="#">All Users</a>
+              <a class="sg-side-menu__sub-item sg-side-menu__sub-item--active" href="#">Active</a>
+              <a class="sg-side-menu__sub-item" href="#">Invited</a>
+            </div>
+          </div>
+          <button class="sg-side-menu__item">
+            <svg class="sg-icon sg-icon--20"><use href="#sg-icon-settings"/></svg>
+            <span class="sg-side-menu__item-label">Settings</span>
+          </button>
+          <div class="sg-side-menu__section-label">Support</div>
+          <button class="sg-side-menu__item">
+            <svg class="sg-icon sg-icon--20"><use href="#sg-icon-info"/></svg>
+            <span class="sg-side-menu__item-label">Help Center</span>
+            <span class="sg-badge sg-badge--red sg-badge--sm sg-side-menu__item-badge">3</span>
+          </button>
+        </div>
+        <div class="sg-side-menu__footer">
+          <button class="sg-side-menu__item">
+            <svg class="sg-icon sg-icon--20"><use href="#sg-icon-logout"/></svg>
+            <span class="sg-side-menu__item-label">Logout</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ====== PAGE HEADER ====== -->
+  <h2>Page Header</h2>
+  <div class="sg-page-header">
+    <nav class="sg-breadcrumbs">
+      <a class="sg-breadcrumbs__item" href="#">Settings</a>
+      <span class="sg-breadcrumbs__sep"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-chevron-right"/></svg></span>
+      <span class="sg-breadcrumbs__item sg-breadcrumbs__item--active">Team</span>
+    </nav>
+    <div class="sg-page-header__row">
+      <div class="sg-page-header__content">
+        <div class="sg-page-header__title">Team Members</div>
+        <div class="sg-page-header__supporting">Manage your team members and their account permissions here.</div>
+      </div>
+      <div class="sg-page-header__actions">
+        <button class="sg-button sg-button--outline sg-button--md"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-upload"/></svg> Export</button>
+        <button class="sg-button sg-button--primary sg-button--md"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-plus"/></svg> Invite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== STEPPER ====== -->
+  <h2>Stepper</h2>
+  <div class="demo-box">
+    <div class="sg-stepper sg-stepper--horizontal sg-stepper--lg" data-sg-stepper data-sg-active-step="2" id="demo-stepper">
+      <div class="sg-stepper__step">
+        <div class="sg-stepper__indicator">1</div>
+        <span class="sg-stepper__label">Account</span>
+      </div>
+      <div class="sg-stepper__connector"></div>
+      <div class="sg-stepper__step">
+        <div class="sg-stepper__indicator">2</div>
+        <span class="sg-stepper__label">Profile</span>
+      </div>
+      <div class="sg-stepper__connector"></div>
+      <div class="sg-stepper__step">
+        <div class="sg-stepper__indicator">3</div>
+        <span class="sg-stepper__label">Review</span>
+      </div>
+      <div class="sg-stepper__connector"></div>
+      <div class="sg-stepper__step">
+        <div class="sg-stepper__indicator">4</div>
+        <span class="sg-stepper__label">Complete</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PAGINATION ====== -->
+  <h2>Pagination</h2>
+  <div class="demo-row">
+    <nav class="sg-pagination" data-sg-pagination data-sg-total-pages="10" data-sg-current-page="3">
+      <button class="sg-pagination__btn sg-pagination__btn--nav" data-sg-prev><svg class="sg-icon sg-icon--20"><use href="#sg-icon-chevron-left"/></svg></button>
+      <button class="sg-pagination__btn" data-sg-page="1">1</button>
+      <button class="sg-pagination__btn" data-sg-page="2">2</button>
+      <button class="sg-pagination__btn" data-sg-page="3">3</button>
+      <button class="sg-pagination__btn" data-sg-page="4">4</button>
+      <button class="sg-pagination__btn" data-sg-page="5">5</button>
+      <span class="sg-pagination__ellipsis">...</span>
+      <button class="sg-pagination__btn" data-sg-page="10">10</button>
+      <button class="sg-pagination__btn sg-pagination__btn--nav" data-sg-next><svg class="sg-icon sg-icon--20"><use href="#sg-icon-chevron-right"/></svg></button>
+    </nav>
+  </div>
+
+  <!-- ====== CARD ====== -->
+  <h2>Card</h2>
+  <div class="demo-grid">
+    <div class="sg-card">
+      <div class="sg-card__media sg-card__media--16-9">
+        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=340&fit=crop" alt="Abstract">
+        <span class="sg-card__tag"><span class="sg-tag sg-tag--default sg-tag--sm">Featured</span></span>
+      </div>
+      <div class="sg-card__headline">
+        <div class="sg-card__title">Getting started with Singular</div>
+        <div class="sg-card__description">Learn how to integrate the design system into your projects.</div>
+      </div>
+      <div class="sg-card__actions">
+        <button class="sg-button sg-button--outline sg-button--sm">Read more</button>
+        <button class="sg-button sg-button--primary sg-button--sm">Start now</button>
+      </div>
+    </div>
+    <div class="sg-card">
+      <div class="sg-card__header">
+        <span class="sg-avatar sg-avatar--md" style="background:var(--sg-primary-100);color:var(--sg-primary-700)">S</span>
+        <div>
+          <div style="font-weight:var(--sg-fw-semibold);font-size:var(--sg-text-sm);">Sarah Connor</div>
+          <div style="font-size:var(--sg-text-xs);color:var(--sg-text-tertiary);">Product Designer</div>
+        </div>
+      </div>
+      <div class="sg-card__content">
+        <p style="font-size:var(--sg-text-sm);color:var(--sg-text-tertiary);margin:0;">Collaborated on the new dashboard design with the team and shipped it on time.</p>
+      </div>
+      <div class="sg-card__actions sg-card__actions--between">
+        <span style="font-size:var(--sg-text-xs);color:var(--sg-text-quaternary);">2 hours ago</span>
+        <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-more"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== ACCORDION ====== -->
+  <h2>Accordion</h2>
+  <div class="sg-accordion" data-sg-accordion data-sg-allow-multiple="false" style="max-width:600px;">
+    <div class="sg-accordion__item sg-accordion__item--open">
+      <button class="sg-accordion__trigger" data-sg-accordion-trigger>
+        What is the Singular Design System?
+        <svg class="sg-icon sg-icon--20 sg-accordion__trigger-icon"><use href="#sg-icon-chevron-down"/></svg>
+      </button>
+      <div class="sg-accordion__body"><div class="sg-accordion__content">Singular is a multi-brand design system supporting WalaPlus, WalaOne, and Doam products across mobile and web platforms.</div></div>
+    </div>
+    <div class="sg-accordion__item">
+      <button class="sg-accordion__trigger" data-sg-accordion-trigger>
+        How do I integrate it?
+        <svg class="sg-icon sg-icon--20 sg-accordion__trigger-icon"><use href="#sg-icon-chevron-down"/></svg>
+      </button>
+      <div class="sg-accordion__body"><div class="sg-accordion__content">Simply include singular.css and singular.js in your HTML page. All components auto-initialize via data attributes.</div></div>
+    </div>
+    <div class="sg-accordion__item">
+      <button class="sg-accordion__trigger" data-sg-accordion-trigger>
+        Does it support dark mode?
+        <svg class="sg-icon sg-icon--20 sg-accordion__trigger-icon"><use href="#sg-icon-chevron-down"/></svg>
+      </button>
+      <div class="sg-accordion__body"><div class="sg-accordion__content">Yes! Add data-theme="dark" to the html element or call Singular.theme.toggle().</div></div>
+    </div>
+  </div>
+
+  <!-- ====== CHIPS ====== -->
+  <h2>Chips</h2>
+  <div class="sg-chip-group" data-sg-chip-group="multi">
+    <button class="sg-chip sg-chip--md sg-chip--selected" data-sg-value="design">Design</button>
+    <button class="sg-chip sg-chip--md" data-sg-value="dev">Development</button>
+    <button class="sg-chip sg-chip--md" data-sg-value="marketing">Marketing</button>
+    <button class="sg-chip sg-chip--md sg-chip--disabled" data-sg-value="hr">HR</button>
+    <button class="sg-chip sg-chip--md" data-sg-value="sales">Sales <span class="sg-chip__dismiss"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-close"/></svg></span></button>
+  </div>
+
+  <!-- ====== TABLE ====== -->
+  <h2>Table</h2>
+  <div class="sg-table-wrapper" style="max-width:700px;">
+    <table class="sg-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Olivia Rhye</td><td>Designer</td><td><span class="sg-tag sg-tag--success sg-tag--sm">Active</span></td><td>olivia@example.com</td></tr>
+        <tr><td>Phoenix Baker</td><td>Developer</td><td><span class="sg-tag sg-tag--success sg-tag--sm">Active</span></td><td>phoenix@example.com</td></tr>
+        <tr><td>Lana Steiner</td><td>PM</td><td><span class="sg-tag sg-tag--gray sg-tag--sm">Inactive</span></td><td>lana@example.com</td></tr>
+        <tr><td>Demi Wilkinson</td><td>Designer</td><td><span class="sg-tag sg-tag--warning sg-tag--sm">Pending</span></td><td>demi@example.com</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ====== TOOLTIP ====== -->
+  <h2>Tooltip</h2>
+  <div class="demo-row">
+    <div class="sg-tooltip-wrapper" data-sg-tooltip>
+      <button class="sg-button sg-button--outline sg-button--md">Hover me</button>
+      <div class="sg-tooltip sg-tooltip--top">This is a tooltip</div>
+    </div>
+  </div>
+
+  <!-- ====== INFO SECTION ====== -->
+  <h2>Info Section</h2>
+  <div class="sg-info-section sg-info-section--container sg-info-section--horizontal" style="max-width:600px;">
+    <div class="sg-info-item"><span class="sg-info-item__label">Full name</span><span class="sg-info-item__value">Mahmoud Al-Rashid</span></div>
+    <div class="sg-info-item"><span class="sg-info-item__label">Email</span><span class="sg-info-item__value">mahmoud@example.com</span></div>
+    <div class="sg-info-item"><span class="sg-info-item__label">Role</span><span class="sg-info-item__value">Administrator</span></div>
+    <div class="sg-info-item"><span class="sg-info-item__label">Joined</span><span class="sg-info-item__value">Jan 15, 2024</span></div>
+  </div>
+
+  <!-- ====== LIST VIEW ====== -->
+  <h2>List View</h2>
+  <div class="sg-list-view sg-list-view--gap-sm" style="max-width:500px;">
+    <div class="sg-list-item sg-list-item--clickable">
+      <span class="sg-list-item__leading"><span class="sg-avatar sg-avatar--sm" style="background:var(--sg-primary-100);color:var(--sg-primary-700)">A</span></span>
+      <div class="sg-list-item__content">
+        <div class="sg-list-item__title">Ahmed Hassan</div>
+        <div class="sg-list-item__description">Software Engineer</div>
+      </div>
+      <span class="sg-list-item__trailing"><svg class="sg-icon sg-icon--16" style="color:var(--sg-fg-quaternary)"><use href="#sg-icon-chevron-right"/></svg></span>
+    </div>
+    <div class="sg-list-item sg-list-item--clickable">
+      <span class="sg-list-item__leading"><span class="sg-avatar sg-avatar--sm" style="background:var(--sg-warning-100);color:var(--sg-warning-700)">S</span></span>
+      <div class="sg-list-item__content">
+        <div class="sg-list-item__title">Sara Mohamed</div>
+        <div class="sg-list-item__description">Product Manager</div>
+      </div>
+      <span class="sg-list-item__trailing"><svg class="sg-icon sg-icon--16" style="color:var(--sg-fg-quaternary)"><use href="#sg-icon-chevron-right"/></svg></span>
+    </div>
+  </div>
+
+  <!-- ====== IMAGE CAROUSEL ====== -->
+  <h2>Image Carousel</h2>
+  <div class="sg-carousel" data-sg-carousel data-sg-autoplay="false" style="max-width:600px;height:300px;">
+    <div class="sg-carousel__track">
+      <div class="sg-carousel__slide"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=300&fit=crop" alt="Slide 1"></div>
+      <div class="sg-carousel__slide"><img src="https://images.unsplash.com/photo-1557683316-973673baf926?w=600&h=300&fit=crop" alt="Slide 2"></div>
+      <div class="sg-carousel__slide"><img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=600&h=300&fit=crop" alt="Slide 3"></div>
+    </div>
+    <button class="sg-carousel__arrow sg-carousel__arrow--prev"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-chevron-left"/></svg></button>
+    <button class="sg-carousel__arrow sg-carousel__arrow--next"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-chevron-right"/></svg></button>
+    <div class="sg-carousel__indicators">
+      <button class="sg-carousel__dot sg-carousel__dot--active"></button>
+      <button class="sg-carousel__dot"></button>
+      <button class="sg-carousel__dot"></button>
+    </div>
+  </div>
+
+  <!-- ====== INPUT FIELD ====== -->
+  <h2>Input Field</h2>
+  <div class="demo-grid">
+    <div class="sg-input-field">
+      <label class="sg-input-field__label">Email</label>
+      <div class="sg-input-field__wrapper sg-input-field__wrapper--sm">
+        <span class="sg-input-field__icon sg-icon sg-icon--20"><svg><use href="#sg-icon-user"/></svg></span>
+        <input class="sg-input-field__input" type="email" placeholder="you@example.com">
+      </div>
+      <span class="sg-input-field__hint">We'll never share your email.</span>
+    </div>
+    <div class="sg-input-field">
+      <label class="sg-input-field__label">Password</label>
+      <div class="sg-input-field__wrapper sg-input-field__wrapper--sm sg-input-field__wrapper--danger">
+        <input class="sg-input-field__input" type="password" placeholder="Enter password">
+        <span class="sg-input-field__icon sg-icon sg-icon--20"><svg><use href="#sg-icon-eye"/></svg></span>
+      </div>
+      <span class="sg-input-field__hint sg-input-field__hint--danger">Password must be at least 8 characters.</span>
+    </div>
+    <div class="sg-input-field">
+      <label class="sg-input-field__label">Website</label>
+      <div class="sg-input-field__wrapper sg-input-field__wrapper--sm">
+        <span class="sg-input-field__addon">https://</span>
+        <input class="sg-input-field__input" type="text" placeholder="example.com">
+      </div>
+    </div>
+    <div class="sg-input-field">
+      <label class="sg-input-field__label">Disabled</label>
+      <div class="sg-input-field__wrapper sg-input-field__wrapper--sm sg-input-field__wrapper--disabled">
+        <input class="sg-input-field__input" type="text" value="Not editable" disabled>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== DROPDOWN ====== -->
+  <h2>Input Dropdown</h2>
+  <div style="max-width:320px;" class="sg-input-dropdown" data-sg-dropdown>
+    <button class="sg-input-dropdown__trigger" data-sg-dropdown-trigger>
+      <span data-sg-dropdown-label class="sg-input-dropdown__placeholder">Select an option...</span>
+      <svg class="sg-icon sg-icon--20 sg-input-dropdown__chevron"><use href="#sg-icon-chevron-down"/></svg>
+    </button>
+    <div class="sg-dropdown-menu" data-sg-dropdown-menu>
+      <button class="sg-dropdown-menu__item" data-sg-value="opt1">Option One</button>
+      <button class="sg-dropdown-menu__item" data-sg-value="opt2">Option Two</button>
+      <button class="sg-dropdown-menu__item" data-sg-value="opt3">Option Three</button>
+      <button class="sg-dropdown-menu__item sg-dropdown-menu__item--disabled">Disabled Option</button>
+    </div>
+  </div>
+
+  <!-- ====== LIST CONTROL ====== -->
+  <h2>List Controls</h2>
+  <div class="demo-grid">
+    <div class="demo-box">
+      <div class="demo-label">Checkboxes</div>
+      <div data-sg-control-group style="display:flex;flex-direction:column;gap:var(--sg-space-2)">
+        <div class="sg-list-control sg-list-control--selected" data-sg-list-control="checkbox">
+          <div class="sg-checkbox sg-checkbox--checked sg-list-control__control"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-check"/></svg></div>
+          <div class="sg-list-control__content"><div class="sg-list-control__title">Email notifications</div><div class="sg-list-control__description">Receive email alerts for updates</div></div>
+        </div>
+        <div class="sg-list-control" data-sg-list-control="checkbox">
+          <div class="sg-checkbox sg-list-control__control"></div>
+          <div class="sg-list-control__content"><div class="sg-list-control__title">Push notifications</div><div class="sg-list-control__description">Get push notifications on your device</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Radio</div>
+      <div data-sg-control-group style="display:flex;flex-direction:column;gap:var(--sg-space-2)">
+        <div class="sg-list-control sg-list-control--selected" data-sg-list-control="radio">
+          <div class="sg-radio sg-radio--checked sg-list-control__control"></div>
+          <div class="sg-list-control__content"><div class="sg-list-control__title">Light mode</div></div>
+        </div>
+        <div class="sg-list-control" data-sg-list-control="radio">
+          <div class="sg-radio sg-list-control__control"></div>
+          <div class="sg-list-control__content"><div class="sg-list-control__title">Dark mode</div></div>
+        </div>
+        <div class="sg-list-control" data-sg-list-control="radio">
+          <div class="sg-radio sg-list-control__control"></div>
+          <div class="sg-list-control__content"><div class="sg-list-control__title">System</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">Toggle</div>
+      <div style="display:flex;flex-direction:column;gap:var(--sg-space-2)">
+        <div class="sg-list-control sg-list-control--selected" data-sg-list-control="toggle">
+          <div class="sg-list-control__content"><div class="sg-list-control__title">Auto-save</div></div>
+          <div class="sg-toggle sg-toggle--checked sg-list-control__control"></div>
+        </div>
+        <div class="sg-list-control" data-sg-list-control="toggle">
+          <div class="sg-list-control__content"><div class="sg-list-control__title">Analytics</div></div>
+          <div class="sg-toggle sg-list-control__control"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDER ====== -->
+  <h2>Slider</h2>
+  <div style="max-width:400px;" data-sg-slider data-sg-min="0" data-sg-max="100" data-sg-value="40" data-sg-step="5">
+    <div class="sg-slider__header">
+      <span>Brightness</span>
+      <span>40%</span>
+    </div>
+    <div class="sg-slider__track-wrapper">
+      <div class="sg-slider__track">
+        <div class="sg-slider__fill" style="width:40%"></div>
+      </div>
+      <div class="sg-slider__thumb" style="inset-inline-start:40%"></div>
+    </div>
+  </div>
+
+  <!-- ====== DATE PICKER ====== -->
+  <h2>Date Picker</h2>
+  <div data-sg-date-picker class="sg-date-picker" style="display:inline-block;"></div>
+
+  <!-- ====== FILE UPLOAD ====== -->
+  <h2>File Upload</h2>
+  <div style="max-width:500px;" data-sg-file-upload>
+    <div class="sg-file-upload__dropzone">
+      <span class="sg-file-upload__dropzone-icon"><svg class="sg-icon sg-icon--32"><use href="#sg-icon-cloud-upload"/></svg></span>
+      <div class="sg-file-upload__dropzone-text"><strong>Click to upload</strong> or drag and drop</div>
+      <div class="sg-file-upload__dropzone-hint">SVG, PNG, JPG or GIF (max. 5MB)</div>
+      <input type="file" multiple>
+    </div>
+    <div class="sg-file-upload__list"></div>
+  </div>
+
+  <!-- ====== SEARCH ====== -->
+  <h2>Search</h2>
+  <div class="sg-search sg-input-field" style="max-width:400px;">
+    <div class="sg-input-field__wrapper sg-input-field__wrapper--sm">
+      <span class="sg-input-field__icon sg-icon sg-icon--20"><svg><use href="#sg-icon-search"/></svg></span>
+      <input class="sg-input-field__input" type="search" placeholder="Search anything...">
+    </div>
+  </div>
+
+  <!-- ====== ALERTS ====== -->
+  <h2>Alerts</h2>
+  <div class="demo-col" style="max-width:600px;">
+    <div class="sg-alert sg-alert--default">
+      <span class="sg-alert__icon sg-icon sg-icon--20" style="color:var(--sg-fg-tertiary)"><svg><use href="#sg-icon-info"/></svg></span>
+      <div class="sg-alert__content">
+        <div class="sg-alert__title">Update available</div>
+        <div class="sg-alert__description">A new version of the software is available. Please update to get the latest features.</div>
+      </div>
+      <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm sg-alert__dismiss"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-close"/></svg></button>
+    </div>
+    <div class="sg-alert sg-alert--success">
+      <span class="sg-alert__icon sg-icon sg-icon--20"><svg><use href="#sg-icon-success"/></svg></span>
+      <div class="sg-alert__content">
+        <div class="sg-alert__title">Successfully saved!</div>
+        <div class="sg-alert__description">Your changes have been saved and will take effect immediately.</div>
+      </div>
+      <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm sg-alert__dismiss"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-close"/></svg></button>
+    </div>
+    <div class="sg-alert sg-alert--danger">
+      <span class="sg-alert__icon sg-icon sg-icon--20"><svg><use href="#sg-icon-danger"/></svg></span>
+      <div class="sg-alert__content">
+        <div class="sg-alert__title">Error occurred</div>
+        <div class="sg-alert__description">There was a problem processing your request. Please try again.</div>
+      </div>
+    </div>
+    <div class="sg-alert sg-alert--warning">
+      <span class="sg-alert__icon sg-icon sg-icon--20"><svg><use href="#sg-icon-warning"/></svg></span>
+      <div class="sg-alert__content">
+        <div class="sg-alert__title">Warning</div>
+        <div class="sg-alert__description">Your storage is almost full. Consider upgrading your plan.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SNACKBAR (PROGRAMMATIC) ====== -->
+  <h2>Snackbar</h2>
+  <div class="demo-row">
+    <button class="sg-button sg-button--outline sg-button--md" onclick="Singular.snackbar.show({message:'File saved successfully!',status:'success'})">Show Success</button>
+    <button class="sg-button sg-button--outline sg-button--md" onclick="Singular.snackbar.show({message:'Something went wrong.',status:'danger',duration:6000})">Show Error</button>
+    <button class="sg-button sg-button--outline sg-button--md" onclick="Singular.snackbar.show({message:'Low disk space warning.',status:'warning',action:{label:'Upgrade',onClick:function(){alert('Upgrade clicked!')}}})">Show Warning + Action</button>
+  </div>
+
+  <!-- ====== DIALOGUE ====== -->
+  <h2>Dialogue</h2>
+  <div class="demo-row">
+    <button class="sg-button sg-button--primary sg-button--md" data-sg-dialogue-open="demo-dialogue">Open Dialogue</button>
+    <button class="sg-button sg-button--outline sg-button--md" data-sg-dialogue-open="demo-dialogue-danger">Danger Dialogue</button>
+  </div>
+
+  <div class="sg-dialogue-overlay" id="demo-dialogue">
+    <div class="sg-dialogue">
+      <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm sg-dialogue__close" data-sg-dialogue-close><svg class="sg-icon sg-icon--20"><use href="#sg-icon-close"/></svg></button>
+      <div class="sg-dialogue__icon">
+        <span class="sg-icon-container sg-icon-container--lg sg-icon-container--info sg-icon-container--circle"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-info"/></svg></span>
+      </div>
+      <div class="sg-dialogue__title">Confirm action</div>
+      <div class="sg-dialogue__description">Are you sure you want to proceed? This action cannot be undone.</div>
+      <div class="sg-dialogue__actions">
+        <button class="sg-button sg-button--outline sg-button--md" data-sg-dialogue-close>Cancel</button>
+        <button class="sg-button sg-button--primary sg-button--md" data-sg-dialogue-close>Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-dialogue-overlay" id="demo-dialogue-danger">
+    <div class="sg-dialogue">
+      <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm sg-dialogue__close" data-sg-dialogue-close><svg class="sg-icon sg-icon--20"><use href="#sg-icon-close"/></svg></button>
+      <div class="sg-dialogue__icon">
+        <span class="sg-icon-container sg-icon-container--lg sg-icon-container--danger sg-icon-container--circle"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-danger"/></svg></span>
+      </div>
+      <div class="sg-dialogue__title">Delete item?</div>
+      <div class="sg-dialogue__description">This item will be permanently deleted. This action is irreversible.</div>
+      <div class="sg-dialogue__actions">
+        <button class="sg-button sg-button--outline sg-button--md" data-sg-dialogue-close>Cancel</button>
+        <button class="sg-button sg-button--danger sg-button--primary sg-button--md" data-sg-dialogue-close>Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== DRAWER ====== -->
+  <h2>Drawer</h2>
+  <div class="demo-row">
+    <button class="sg-button sg-button--primary sg-button--md" data-sg-drawer-open="demo-drawer-end">Open Drawer</button>
+  </div>
+
+  <div class="sg-drawer-overlay" id="demo-drawer-end">
+    <div class="sg-drawer sg-drawer--end">
+      <div class="sg-drawer__header">
+        <span class="sg-drawer__leading-icon"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-info"/></svg></span>
+        <div class="sg-drawer__header-text">
+          <span class="sg-drawer__title">Title Goes Here</span>
+          <span class="sg-drawer__description">A descriptive text for the title here</span>
+        </div>
+        <button class="sg-drawer__close" data-sg-drawer-close><svg class="sg-icon sg-icon--20"><use href="#sg-icon-close"/></svg></button>
+      </div>
+      <div class="sg-drawer__body">
+        <div style="padding-top:var(--sg-space-6);">
+          <div class="sg-input-field" style="margin-bottom:var(--sg-space-4);">
+            <label class="sg-input-field__label">Search</label>
+            <div class="sg-input-field__wrapper sg-input-field__wrapper--sm">
+              <input class="sg-input-field__input" type="text" placeholder="Filter by name...">
+            </div>
+          </div>
+          <div class="demo-label">Status</div>
+          <div class="sg-chip-group" style="margin-bottom:var(--sg-space-4);">
+            <button class="sg-chip sg-chip--sm sg-chip--selected">Active</button>
+            <button class="sg-chip sg-chip--sm">Inactive</button>
+            <button class="sg-chip sg-chip--sm">Pending</button>
+          </div>
+          <div class="demo-label">Role</div>
+          <div style="display:flex;flex-direction:column;gap:var(--sg-space-2)">
+            <div class="sg-list-control sg-list-control--selected" data-sg-list-control="checkbox">
+              <div class="sg-checkbox sg-checkbox--checked sg-list-control__control"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-check"/></svg></div>
+              <div class="sg-list-control__content"><div class="sg-list-control__title">Admin</div></div>
+            </div>
+            <div class="sg-list-control" data-sg-list-control="checkbox">
+              <div class="sg-checkbox sg-list-control__control"></div>
+              <div class="sg-list-control__content"><div class="sg-list-control__title">Editor</div></div>
+            </div>
+            <div class="sg-list-control" data-sg-list-control="checkbox">
+              <div class="sg-checkbox sg-list-control__control"></div>
+              <div class="sg-list-control__content"><div class="sg-list-control__title">Viewer</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sg-drawer__footer">
+        <button class="sg-drawer__footer-link">Save for later</button>
+        <div class="sg-drawer__footer-actions">
+          <button class="sg-button sg-button--outline sg-button--md" data-sg-drawer-close>Cancel</button>
+          <button class="sg-button sg-button--primary sg-button--md" data-sg-drawer-close>Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== BOTTOM SHEET ====== -->
+  <h2>Bottom Sheet</h2>
+  <div class="demo-row">
+    <button class="sg-button sg-button--primary sg-button--md" data-sg-bottom-sheet-open="demo-bottom-sheet">Open Bottom Sheet</button>
+  </div>
+
+  <div class="sg-bottom-sheet-overlay" id="demo-bottom-sheet">
+    <div class="sg-bottom-sheet">
+      <div class="sg-bottom-sheet__handle"></div>
+      <button class="sg-icon-button sg-icon-button--tertiary sg-icon-button--sm sg-bottom-sheet__close" data-sg-bottom-sheet-close><svg class="sg-icon sg-icon--20"><use href="#sg-icon-close"/></svg></button>
+      <div class="sg-bottom-sheet__title">Share this page</div>
+      <div class="sg-bottom-sheet__description">Choose how you'd like to share this content.</div>
+      <div style="margin-top:var(--sg-space-4);">
+        <div class="sg-list-view sg-list-view--gap-sm">
+          <div class="sg-list-item sg-list-item--clickable">
+            <span class="sg-list-item__leading"><span class="sg-icon-container sg-icon-container--sm sg-icon-container--info"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-copy"/></svg></span></span>
+            <div class="sg-list-item__content"><div class="sg-list-item__title">Copy link</div></div>
+          </div>
+          <div class="sg-list-item sg-list-item--clickable">
+            <span class="sg-list-item__leading"><span class="sg-icon-container sg-icon-container--sm sg-icon-container--success"><svg class="sg-icon sg-icon--16"><use href="#sg-icon-external-link"/></svg></span></span>
+            <div class="sg-list-item__content"><div class="sg-list-item__title">Open in browser</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sg-bottom-sheet__actions" style="margin-top:var(--sg-space-5);">
+        <button class="sg-button sg-button--outline sg-button--md" data-sg-bottom-sheet-close>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PROGRESS ====== -->
+  <h2>Progress Bar</h2>
+  <div class="demo-col" style="max-width:400px;">
+    <div class="demo-label">Default (60%)</div>
+    <div class="sg-progress"><div class="sg-progress__bar" style="width:60%"></div></div>
+    <div class="demo-label">Success (100%)</div>
+    <div class="sg-progress sg-progress--success"><div class="sg-progress__bar" style="width:100%"></div></div>
+    <div class="demo-label">Error (30%)</div>
+    <div class="sg-progress sg-progress--error sg-progress--sm"><div class="sg-progress__bar" style="width:30%"></div></div>
+    <div class="demo-label">Warning (75%)</div>
+    <div class="sg-progress sg-progress--warning sg-progress--lg"><div class="sg-progress__bar" style="width:75%"></div></div>
+  </div>
+
+  <!-- ====== OTP INPUT ====== -->
+  <h2>OTP / Verification Code Input</h2>
+
+  <div class="demo-label">Small — 4 Digits</div>
+  <div class="demo-row" style="margin-bottom:var(--sg-space-6);">
+    <div class="sg-otp sg-otp--sm" data-sg-otp>
+      <label class="sg-otp__label">Insert code</label>
+      <div class="sg-otp__inputs">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+      </div>
+      <span class="sg-otp__helper">Helper text message</span>
+    </div>
+  </div>
+
+  <div class="demo-label">Medium — 4 Digits</div>
+  <div class="demo-row" style="margin-bottom:var(--sg-space-6);">
+    <div class="sg-otp sg-otp--md" data-sg-otp>
+      <label class="sg-otp__label">Insert code</label>
+      <div class="sg-otp__inputs">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+      </div>
+      <span class="sg-otp__helper">Helper text message</span>
+    </div>
+  </div>
+
+  <div class="demo-label">Large — 6 Digits</div>
+  <div class="demo-row" style="margin-bottom:var(--sg-space-6);">
+    <div class="sg-otp sg-otp--lg" data-sg-otp>
+      <label class="sg-otp__label">Insert code</label>
+      <div class="sg-otp__inputs">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+        <input class="sg-otp__digit" type="text" placeholder="_">
+      </div>
+      <span class="sg-otp__helper">Helper text message</span>
+    </div>
+  </div>
+
+  <div class="demo-label">Small — 6 Digits — Error State</div>
+  <div class="demo-row" style="margin-bottom:var(--sg-space-6);">
+    <div class="sg-otp sg-otp--sm sg-otp--error" data-sg-otp>
+      <label class="sg-otp__label">Insert code</label>
+      <div class="sg-otp__inputs">
+        <input class="sg-otp__digit" type="text" placeholder="_" value="1">
+        <input class="sg-otp__digit" type="text" placeholder="_" value="2">
+        <input class="sg-otp__digit" type="text" placeholder="_" value="3">
+        <input class="sg-otp__digit" type="text" placeholder="_" value="4">
+        <input class="sg-otp__digit" type="text" placeholder="_" value="5">
+        <input class="sg-otp__digit" type="text" placeholder="_" value="6">
+      </div>
+      <span class="sg-otp__helper">Invalid verification code</span>
+    </div>
+  </div>
+
+  <!-- ====== CHARTS ====== -->
+  <h2>Charts</h2>
+
+  <div class="demo-grid" style="grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));">
+
+    <!-- Donut Chart -->
+    <div class="demo-box">
+      <div class="sg-chart">
+        <div class="sg-chart__title">Revenue Distribution</div>
+        <div class="sg-chart__canvas-wrap" style="height:240px;">
+          <canvas id="demo-chart-donut"></canvas>
+        </div>
+        <div class="sg-chart__legend"></div>
+      </div>
+    </div>
+
+    <!-- Donut Chart (4 segments) -->
+    <div class="demo-box">
+      <div class="sg-chart">
+        <div class="sg-chart__title">User Segments</div>
+        <div class="sg-chart__canvas-wrap" style="height:240px;">
+          <canvas id="demo-chart-donut-4"></canvas>
+        </div>
+        <div class="sg-chart__legend"></div>
+      </div>
+    </div>
+
+    <!-- Bar Chart (default) -->
+    <div class="demo-box">
+      <div class="sg-chart">
+        <div class="sg-chart__title">Top Categories</div>
+        <div class="sg-chart__canvas-wrap" style="height:260px;">
+          <canvas id="demo-chart-bar"></canvas>
+        </div>
+        <div class="sg-chart__legend"></div>
+      </div>
+    </div>
+
+    <!-- Bar Chart (stacked) -->
+    <div class="demo-box">
+      <div class="sg-chart">
+        <div class="sg-chart__title">Quarterly Breakdown</div>
+        <div class="sg-chart__canvas-wrap" style="height:260px;">
+          <canvas id="demo-chart-bar-stacked"></canvas>
+        </div>
+        <div class="sg-chart__legend"></div>
+      </div>
+    </div>
+
+    <!-- Line Chart (single axis) -->
+    <div class="demo-box" style="grid-column: 1 / -1;">
+      <div class="sg-chart">
+        <div class="sg-chart__title">Monthly Transactions</div>
+        <div class="sg-chart__canvas-wrap" style="height:280px;">
+          <canvas id="demo-chart-line"></canvas>
+        </div>
+        <div class="sg-chart__legend"></div>
+      </div>
+    </div>
+
+    <!-- Line Chart (multi axis) -->
+    <div class="demo-box" style="grid-column: 1 / -1;">
+      <div class="sg-chart">
+        <div class="sg-chart__title">Revenue vs Expenses</div>
+        <div class="sg-chart__canvas-wrap" style="height:280px;">
+          <canvas id="demo-chart-line-multi"></canvas>
+        </div>
+        <div class="sg-chart__legend"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (typeof Chart === 'undefined' || !Singular.chart) return;
+
+    Singular.chart.donut(document.getElementById('demo-chart-donut'), {
+      labels: ['Subscriptions', 'Services', 'Products'],
+      data: [45, 30, 25],
+      colors: ['#00CE8B', '#1570EF', '#D92D20']
+    });
+
+    Singular.chart.donut(document.getElementById('demo-chart-donut-4'), {
+      labels: ['Active', 'Inactive', 'Pending', 'New'],
+      data: [40, 25, 20, 15],
+      colors: ['#00CE8B', '#1570EF', '#D92D20', '#00B87D']
+    });
+
+    Singular.chart.bar(document.getElementById('demo-chart-bar'), {
+      labels: ['Electronics', 'Clothing', 'Food', 'Health', 'Sports', 'Books'],
+      datasets: [{ label: 'Sales', data: [420, 350, 280, 210, 160, 90] }]
+    });
+
+    Singular.chart.bar(document.getElementById('demo-chart-bar-stacked'), {
+      labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+      stacked: true,
+      barThickness: 36,
+      datasets: [
+        { label: 'Online', data: [320, 410, 380, 470], backgroundColor: '#00CE8B' },
+        { label: 'In-Store', data: [180, 210, 250, 190], backgroundColor: '#99EFCC' },
+        { label: 'Wholesale', data: [90, 120, 110, 140], backgroundColor: '#1570EF' }
+      ]
+    });
+
+    Singular.chart.line(document.getElementById('demo-chart-line'), {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      datasets: [{
+        label: 'Transactions',
+        data: [1200, 1350, 1100, 1420, 1580, 1700, 1650, 1820, 1900, 2100, 2250, 2400]
+      }]
+    });
+
+    Singular.chart.line(document.getElementById('demo-chart-line-multi'), {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      datasets: [
+        { label: 'Revenue', data: [52, 59, 55, 68, 74, 80, 78, 85, 91, 98, 105, 112] },
+        { label: 'Expenses', data: [40, 42, 44, 48, 50, 52, 54, 56, 58, 60, 62, 64] }
+      ]
+    });
+  });
+  </script>
+
+  <!-- ====== METRIC CARDS ====== -->
+  <h2>Metric Cards</h2>
+
+  <div class="demo-label">Primary — Icon variant</div>
+  <div class="demo-row" style="flex-wrap:wrap; gap:var(--sg-space-4);">
+    <div class="sg-metric sg-metric--primary sg-metric--default">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-users"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">12%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">90,000</p>
+          <p class="sg-metric__label">New Customers</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--primary sg-metric--danger">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-users"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">-5%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">12,340</p>
+          <p class="sg-metric__label">Churned Users</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--primary sg-metric--warning">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-clock"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">3%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">4,580</p>
+          <p class="sg-metric__label">Pending Orders</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--primary sg-metric--success">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-check"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">25%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">67,200</p>
+          <p class="sg-metric__label">Completed</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--primary sg-metric--info">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-info"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">8%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">15,780</p>
+          <p class="sg-metric__label">Active Sessions</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--primary sg-metric--grey">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-archive"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">0%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">2,100</p>
+          <p class="sg-metric__label">Archived</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--primary sg-metric--white">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-dollar"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">18%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">$340K</p>
+          <p class="sg-metric__label">Revenue</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-label">Primary — Icon Container variant</div>
+  <div class="demo-row" style="flex-wrap:wrap; gap:var(--sg-space-4);">
+    <div class="sg-metric sg-metric--primary sg-metric--default">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon-container"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-users"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">12%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">90,000</p>
+          <p class="sg-metric__label">New Customers</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--primary sg-metric--danger">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon-container"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-users"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">-5%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">12,340</p>
+          <p class="sg-metric__label">Churned Users</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--primary sg-metric--info">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon-container"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-info"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">8%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">15,780</p>
+          <p class="sg-metric__label">Active Sessions</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--primary sg-metric--white">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon-container"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-dollar"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">18%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">$340K</p>
+          <p class="sg-metric__label">Revenue</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-label">Secondary — Icon variant</div>
+  <div class="demo-row" style="flex-wrap:wrap; gap:var(--sg-space-4);">
+    <div class="sg-metric sg-metric--secondary sg-metric--default">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-users"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">12%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">90,000</p>
+          <p class="sg-metric__label">New Customers</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--secondary sg-metric--danger">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-users"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">-5%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">12,340</p>
+          <p class="sg-metric__label">Churned Users</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--secondary sg-metric--success">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-check"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">25%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">67,200</p>
+          <p class="sg-metric__label">Completed</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--secondary sg-metric--grey">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon"><svg class="sg-icon sg-icon--24"><use href="#sg-icon-archive"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">0%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">2,100</p>
+          <p class="sg-metric__label">Archived</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-label">Secondary — Icon Container variant</div>
+  <div class="demo-row" style="flex-wrap:wrap; gap:var(--sg-space-4);">
+    <div class="sg-metric sg-metric--secondary sg-metric--default">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon-container"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-users"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">12%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">90,000</p>
+          <p class="sg-metric__label">New Customers</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--secondary sg-metric--warning">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon-container"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-clock"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">3%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">4,580</p>
+          <p class="sg-metric__label">Pending Orders</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--secondary sg-metric--info">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon-container"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-info"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">8%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">15,780</p>
+          <p class="sg-metric__label">Active Sessions</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-metric sg-metric--secondary sg-metric--white">
+      <div class="sg-metric__header">
+        <div class="sg-metric__icon-container"><svg class="sg-icon sg-icon--20"><use href="#sg-icon-dollar"/></svg></div>
+      </div>
+      <div class="sg-metric__body">
+        <span class="sg-metric__tag">18%</span>
+        <div class="sg-metric__content" style="text-align:end;">
+          <p class="sg-metric__value">$340K</p>
+          <p class="sg-metric__label">Revenue</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height: var(--sg-space-20);"></div>
+
+</div>
+
+<script src="singular.js"></script>
+</body>
+</html>
